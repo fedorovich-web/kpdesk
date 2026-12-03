@@ -16,6 +16,7 @@ const routes = [
   { path: '/demo', module: '/src/App.tsx', exportName: 'App', seo: 'demo' },
   { path: '/faq', module: '/src/components/FaqPage.tsx', exportName: 'FaqPage', seo: 'faq' },
   { path: '/privacy', module: '/src/components/PrivacyPage.tsx', exportName: 'PrivacyPage', seo: 'privacy' },
+  { path: '/terms', module: '/src/components/TermsPage.tsx', exportName: 'TermsPage', seo: 'terms' },
 ];
 const escapeHtml = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;')
   .replaceAll('<', '&lt;').replaceAll('>', '&gt;');
@@ -62,7 +63,7 @@ try {
     }
     const item = metadata[route.seo];
     const canonical = domain + route.path;
-    const robots = route.seo === 'privacy' ? 'noindex,follow' : 'index,follow';
+    const robots = (route.seo === 'privacy' || route.seo === 'terms') ? 'noindex,follow' : 'index,follow';
     // The homepage has only links, native FAQ details and a mobile menu.
     // Use its dedicated lightweight enhancement instead of loading React DOM.
     let html = route.path === '/' ? lightweightHomeTemplate
@@ -86,7 +87,7 @@ try {
       '<link rel="canonical" href="' + canonical + '"/>', 'canonical');
     html = changeTag(html, /<div id="root"><\/div>/,
       '<div id="root" data-ssr-route="' + route.path + '">' + body + '</div>', 'root');
-    if (route.seo !== 'privacy') {
+    if (route.seo !== 'privacy' && route.seo !== 'terms') {
       const structuredData = {
         '@context': 'https://schema.org',
         '@graph': [
@@ -161,7 +162,7 @@ try {
   proposalShell = proposalShell.replace('</head>', '<meta name="referrer" content="no-referrer"/></head>');
   await mkdir(join(dist, 'proposal'), { recursive: true });
   await writeFile(join(dist, 'proposal/index.html'), proposalShell);
-  const siteRoutes = routes.filter(route => route.seo !== 'privacy')
+  const siteRoutes = routes.filter(route => route.seo !== 'privacy' && route.seo !== 'terms')
     .map(route => '  <url><loc>' + domain + route.path + '</loc></url>').join('\n');
   await writeFile(join(dist, 'sitemap.xml'),
     '<?xml version="1.0" encoding="UTF-8"?>\n'

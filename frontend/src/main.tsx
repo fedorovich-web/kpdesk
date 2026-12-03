@@ -32,6 +32,7 @@ async function loadPublicPage(path: string): Promise<PublicPageComponent | null>
   if (path === '/integrations') return (await import('./components/IntegrationsPage')).IntegrationsPage;
   if (path === '/pricing') return (await import('./components/PricingPage')).PricingPage;
   if (path === '/privacy') return (await import('./components/PrivacyPage')).PrivacyPage;
+  if (path === '/terms') return (await import('./components/TermsPage')).TermsPage;
   if (path === '/demo' || path.startsWith('/demo/') || path === '/proposal'
     || path.startsWith('/auth/') || path === '/app' || path.startsWith('/app/') || path === '/admin') {
     return null;

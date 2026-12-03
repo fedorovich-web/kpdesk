@@ -121,6 +121,11 @@ export function PublicHome() {
         <p className="public-faq-more"><a href="/faq" className="public-faq-more-link">Все вопросы и ответы</a></p>
       </section>
 
+      <section className="public-section" aria-labelledby="home-google-purpose">
+        <h2 id="home-google-purpose">KPDesk и использование Google API</h2>
+        <p className="public-section-lead">KPDesk — сервис для подготовки коммерческих предложений из заявок и прайсов. Оператор отдельно оформляет доступ к Google Ads API для внутреннего исследования ключевых слов собственных проектов, без запуска рекламы через KPDesk. Данные клиентских КП не предназначены для передачи в Google Ads API. Подробности о разрешениях, обработке данных и ограничениях изложены в <a href="/privacy">политике конфиденциальности</a> и <a href="/terms">условиях использования</a>.</p>
+      </section>
+
       <section className="public-end-cta">
         <div><h2>Соберите КП по своей заявке</h2>
           <p>Загрузите прайс и заявку, проверьте товары и суммы — сохраните предложение в PDF.</p></div>

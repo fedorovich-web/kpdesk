@@ -26,7 +26,7 @@ const proxyAgent = enabled
 // dist/features/index.html exists. Resolve prerendered routes before fallback.
 // Production proxies must supply equivalent routing: preview is not a deployment.
 const marketingPaths = new Set([
-  '/features', '/how-it-works', '/integrations', '/pricing', '/faq', '/privacy', '/demo',
+  '/features', '/how-it-works', '/integrations', '/pricing', '/faq', '/privacy', '/terms', '/demo',
 ]);
 const publicHtmlPreview: Plugin = {
   name: 'kpdesk-prerendered-route-preview',

@@ -45,8 +45,12 @@ export const metadata = {
     description: 'Пройдите пошаговое демо KPDesk с учебной заявкой и прайсом. Выберите товары и посмотрите, как меняется сумма. Демо не вызывает внешний ИИ.',
   },
   privacy: {
-    title: 'Политика конфиденциальности — KPDesk (проект)',
-    description: 'Проект документа о порядке обработки персональных данных KPDesk.',
+    title: 'Политика конфиденциальности — KPDesk',
+    description: 'Обработка персональных данных KPDesk, использование Google API, хранение и удаление данных.',
+  },
+  terms: {
+    title: 'Условия использования — KPDesk',
+    description: 'Правила работы с KPDesk, учётными записями, данными, тарифами и внешними интеграциями.',
   },
 } as const;
 
@@ -55,7 +59,7 @@ export type SeoRoute = keyof typeof metadata | 'app' | 'notFound';
 
 const routePaths: Record<keyof typeof metadata, string> = {
   public: '/', faq: '/faq', features: '/features', how: '/how-it-works',
-  integrations: '/integrations', pricing: '/pricing', demo: '/demo', privacy: '/privacy',
+  integrations: '/integrations', pricing: '/pricing', demo: '/demo', privacy: '/privacy', terms: '/terms',
 };
 
 export function applyDocumentSeo(route: SeoRoute, title?: string): void {
@@ -73,7 +77,7 @@ export function applyDocumentSeo(route: SeoRoute, title?: string): void {
     : { title: (title ?? 'Кабинет') + ' — KPDesk', description: 'Рабочий кабинет KPDesk.' };
   document.title = values.title;
   description.content = values.description;
-  robots.content = route === 'privacy' ? 'noindex,follow' : isPublic ? 'index,follow' : 'noindex,nofollow';
+  robots.content = (route === 'privacy' || route === 'terms') ? 'noindex,follow' : isPublic ? 'index,follow' : 'noindex,nofollow';
   if (ogTitle) ogTitle.content = values.title;
   if (ogDescription) ogDescription.content = values.description;
   if (twitterTitle) twitterTitle.content = values.title;

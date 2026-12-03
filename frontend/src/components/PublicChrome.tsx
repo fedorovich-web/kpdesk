@@ -65,6 +65,7 @@ export function PublicFooter() {
     <div className="public-footer-column">
       <h2>Документы</h2>
       <a href="/privacy">Политика конфиденциальности</a>
+      <a href="/terms">Условия использования</a>
       <p>Онлайн-сервис для подготовки коммерческих предложений.</p>
     </div>
     <span className="public-footer-language" lang="ru">Русский</span>

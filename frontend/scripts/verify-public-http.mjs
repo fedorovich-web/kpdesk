@@ -12,6 +12,8 @@ const pageCases = [
   ['/faq', 'Справка KPDesk по подготовке КП', true],
   ['/faq/', 'Справка KPDesk по подготовке КП', true],
   ['/privacy', 'Политика конфиденциальности', false],
+  ['/terms', 'Условия использования', false],
+  ['/terms/', 'Условия использования', false],
 ];
 const titleOf = html => /<title>([^<]+)<\/title>/.exec(html)?.[1];
 for (const [path, heading, indexable] of pageCases) {

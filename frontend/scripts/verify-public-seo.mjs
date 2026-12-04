@@ -5,7 +5,7 @@ import { launchPlans, rubles } from '../src/content/pricing.ts';
 
 const dist = resolve(import.meta.dirname, '..', 'dist');
 const publicRoutes = [
-  '/', '/features', '/how-it-works', '/integrations', '/pricing', '/faq', '/demo',
+  '/', '/features', '/how-it-works', '/integrations', '/pricing', '/faq', '/demo', '/privacy', '/terms',
 ];
 const titles = new Set();
 const descriptions = new Set();
@@ -56,7 +56,7 @@ for (const file of manifest['src/App.tsx'].css) {
   assert.ok(demo.includes('href="/' + file + '"'), 'demo SSR needs workspace styles before hydration');
   assert.ok(!home.includes('href="/' + file + '"'), 'homepage must not load workspace styles');
 }
-assert.match(home, /<h1[^>]*><span>Создавайте<\/span> <span>коммерческие<\/span> <span>предложения с ИИ<\/span><\/h1>/);
+assert.match(home, /<h1[^>]*><span>KPDesk —<\/span> <span>коммерческие<\/span> <span>предложения с ИИ<\/span><\/h1>/);
 assert.match(home, /Генерация текста КП/);
 const features = await readFile(join(dist, 'features', 'index.html'), 'utf8');
 assert.match(features, /ИИ пишет текст КП/);
@@ -101,11 +101,22 @@ assert.ok(terms.includes('Федорович Роман Олегович'));
 assert.ok(terms.includes('Google APIs Terms of Service'));
 assert.ok(terms.includes('data-ssr-route="/terms"'));
 assert.ok(terms.includes('https://kpdesk.ru/terms'));
-assert.ok(terms.includes('name="robots" content="noindex,follow"'));
+assert.ok(terms.includes('name="robots" content="index,follow"'));
+for (const html of [home, privacy, terms]) {
+  assert.ok(html.includes('src="/' + homeEntry + '"'));
+  assert.ok(!html.includes('src="/' + reactEntry + '"'));
+  assert.match(html, /<meta name="robots" content="index,follow"\/>/);
+}
+assert.match(privacy, /<div lang="en" aria-labelledby="google-user-data-disclosure">/);
+assert.ok(privacy.includes('Google API User Data Disclosure'));
+for (const text of ['Data Accessed', 'Data Usage', 'Data Sharing &amp; AI/ML Restriction', 'Data Storage, Retention &amp; Deletion']) assert.ok(privacy.includes(text));
+assert.doesNotMatch(privacy, /AI NCII|места размещения всех баз данных|фиксированные сроки, не подтверждённые инфраструктурой/);
+assert.doesNotMatch(terms, /AI NCII/);
+for (const url of ['https://developers.google.com/terms', 'https://developers.google.com/google-ads/api/docs/api-policy/terms', 'https://developers.google.com/terms/api-services-user-data-policy']) assert.ok(terms.includes('<a href="' + url + '"'));
 const sitemap = await readFile(join(dist, 'sitemap.xml'), 'utf8');
 assert.ok(sitemap.includes('https://kpdesk.ru/features'));
-assert.ok(!sitemap.includes('/privacy'));
-assert.ok(!sitemap.includes('/terms'));
+assert.ok(sitemap.includes('https://kpdesk.ru/privacy'));
+assert.ok(sitemap.includes('https://kpdesk.ru/terms'));
 assert.ok(!sitemap.includes('/auth'));
 const robots = await readFile(join(dist, 'robots.txt'), 'utf8');
 assert.ok(robots.includes('Disallow: /app'));

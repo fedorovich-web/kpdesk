@@ -22,7 +22,7 @@ describe('verified B2B RFQ search metadata', () => {
     expect(publicSeo.description).toMatch(/прайс/);
     expect(publicSeo.description).toMatch(/скачайте PDF/);
     expect(publicSeo.description).not.toMatch(/запланирован|в разработке|следующий этап/i);
-    expect(publicSeo.headingLines.join(' ')).toBe('Создавайте коммерческие предложения с ИИ');
+    expect(publicSeo.headingLines.join(' ')).toBe('KPDesk — коммерческие предложения с ИИ');
     expect(publicSeo.lead).toContain('прайс');
     expect(publicSeo.lead).toContain('заявку клиента');
     expect(publicSeo.description).not.toMatch(/гарант|конверси|в \d+ раз|99,\d+%/i);

@@ -11,7 +11,7 @@ export function PrivacyPage() {
         <p className="privacy-eyebrow">Документы KPDesk</p>
         <h1 id="privacy-title">Политика конфиденциальности</h1>
         <p>Обработка персональных данных пользователей KPDesk и использование данных, полученных через API Google.</p>
-        <p className="privacy-updated">Редакция от 3 декабря 2026 года</p>
+        <p className="privacy-updated">Редакция от 4 декабря 2026 года</p>
       </header>
 
       <div className="privacy-sections">
@@ -78,67 +78,78 @@ export function PrivacyPage() {
             ссылку, получают содержащиеся в нём сведения. Перед предоставлением доступа пользователь
             должен проверить состав документа и круг получателей.</p>
           <p>Передача за пределы Российской Федерации допускается только при наличии законного основания
-            и соблюдении применимых требований к трансграничной передаче и локализации данных.
-            Политика не является подтверждением завершённой проверки места размещения всех баз данных,
-            резервных копий и внешних поставщиков; эти сведения подлежат сверке с действующей инфраструктурой.</p>
+            и соблюдении применимых требований к трансграничной передаче и локализации данных.</p>
         </section>
 
         <section aria-labelledby="privacy-google">
           <h2 id="privacy-google">6. Данные Google и Google API</h2>
-          <p>Интеграции с Google используются отдельно от основных функций KPDesk. Доступ к данным Google
-            ограничивается конкретной задачей и предоставленными разрешениями.</p>
           <h3>Google Sheets и Google Drive</h3>
-          <p>В коде KPDesk предусмотрено серверное чтение предоставленной оператору таблицы Google Sheets
-            и метаданных доступного каталога Google Drive. При включении этой интеграции обрабатываются
-            идентификатор таблицы, значения ячеек товарного прайса, а также идентификатор, название
-            и сведения о доступе к папке. Данные нужны для проверки структуры и предварительного просмотра
-            импорта. Используются разрешения только на чтение: spreadsheets.readonly и drive.metadata.readonly.
-            Этот механизм не редактирует исходную таблицу, не создаёт файлы в Google Drive и не публикует
-            импорт автоматически. Обычный пользователь может загрузить выгрузку CSV/XLSX без подключения Google.</p>
-          <h3>Google Ads API — исследование ключевых слов</h3>
-          <p>Оператор оформляет доступ к Google Ads API для внутреннего исследования поискового спроса
-            и планирования ключевых слов для собственных проектов. Эта интеграция не является функцией
-            личного кабинета клиентов KPDesk и не заявляется как уже действующая.
-            После получения разрешённого доступа и подтверждения допустимости сценария по правилам Google
-            будут использоваться исходные поисковые фразы, язык, регион, идентификатор разрешённого
-            рекламного аккаунта и возвращаемые API идеи ключевых слов, агрегированная частотность
-            и связанные показатели. Цель — исследование и планирование ключевых слов. Инструмент
-            не предназначен для запуска объявлений, изменения ставок или рекламных бюджетов.</p>
-          <p>Для этой задачи не требуются содержимое клиентских заявок, прайсов, коммерческих предложений,
-            переписка, пароли или платёжные реквизиты пользователей KPDesk. Эти сведения не должны
-            направляться в Google Ads API. Авторизация применяется только к разрешённому аккаунту
-            и только в пределах необходимого доступа; секреты не предназначены для публикации.</p>
+          <p>Серверные модули KPDesk используют сервисный аккаунт Google для чтения предоставленной таблицы
+            и проверки метаданных доступной папки. Разрешения: <code>https://www.googleapis.com/auth/spreadsheets.readonly</code>
+            {' '}и <code>https://www.googleapis.com/auth/drive.metadata.readonly</code>. Обрабатываются идентификатор таблицы,
+            значения ячеек прайса, идентификатор, название, тип папки, идентификатор общего диска и сведения
+            о возможности добавления файлов. Цель — проверка структуры прайса и доступности папки.
+            Модули не изменяют таблицы, не создают файлы на Google Drive и не публикуют прочитанный прайс в базе данных.</p>
+          <h3>Google Ads API</h3>
+          <p>Оператор оформляет доступ для внутреннего исследования ключевых слов собственных проектов.
+            Цель — получение идей ключевых слов и агрегированных поисковых показателей без управления рекламными
+            кампаниями, ставками или бюджетами. Доступ к Google Ads API требует отдельной авторизации и разрешений Google.
+            Клиентские заявки, прайсы, КП, пароли и платёжные данные не должны передаваться в Google Ads API.</p>
           <h3>Ограниченное использование и передача</h3>
-          <p lang="en">KPDesk's use and transfer of information received from Google APIs to any other app
-            will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>,
-            including the Limited Use requirements.</p>
-          <p>Данные, полученные через Google API, не продаются, не передаются рекламным брокерам,
-            не используются для персонализированной рекламы или создания рекламных профилей пользователей
-            и не используются для обучения универсальных моделей ИИ. Они не направляются внешним
-            поставщикам ИИ. Доступ допускается только для заявленных целей, в необходимом объёме
-            и в случаях, разрешённых правилами Google и законом. Данные Google не применяются
-            для генерации изображений интимного характера без согласия изображённого лица (AI NCII).</p>
-          <p>Действуют также <a href="https://developers.google.com/terms">Условия использования Google API</a>,
+          <p>Данные, полученные через Google API, предназначены исключительно для описанных целей. Они не продаются,
+            не передаются сторонним получателям для рекламы или профилирования и не направляются внешним
+            поставщикам ИИ, включая OpenRouter и NVIDIA Nemotron. Использование этих данных для разработки,
+            улучшения или обучения обобщённых моделей AI/ML запрещено. Обработка отдельно предоставленных пользователем
+            заявок и прайсов по разделу 5 не является разрешением передавать данные, полученные через Google API.</p>
+          <div lang="en" aria-labelledby="google-user-data-disclosure">
+            <h3 id="google-user-data-disclosure">Google API User Data Disclosure</h3>
+            <h4>Data Accessed</h4>
+            <p>The implemented server-side modules use a Google service account with
+              <code> spreadsheets.readonly</code> and <code>drive.metadata.readonly</code> scopes.
+              They read an authorized spreadsheet ID and price-list cell values, and folder ID, name,
+              MIME type, shared drive ID and canAddChildren capability. No Google user OAuth sign-in
+              or Google Ads API client is implemented in the KPDesk web application.</p>
+            <h4>Data Usage</h4>
+            <p>The Sheets and Drive modules validate price-list structure and folder access without editing
+              Google files or publishing the retrieved catalog to the database. The operator is applying for
+              Google Ads API access for internal keyword research for the operator's own projects, subject
+              to Google's approval; this is not a customer advertising management service.</p>
+            <h4>Data Sharing &amp; AI/ML Restriction</h4>
+            <p>Google API user data is not sold or shared with third parties for their own purposes and must
+              never be sent to external LLM or AI providers, including OpenRouter and NVIDIA Nemotron, or used
+              to develop, improve or train generalized AI/ML models. The implemented Google reader does not call an AI provider.
+              KPDesk's use and transfer of information received from Google APIs to any other app will adhere to the
+              {' '}<a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>,
+              including the Limited Use requirements.</p>
+            <h4>Data Storage, Retention &amp; Deletion</h4>
+            <p>The service-account key is read from a restricted server-side file and is not sent to the browser
+              or logged by the integration. Short-lived access tokens are used for authorized requests.
+              The reader returns validation results without publishing Google catalog data to the database.
+              Data is retained only as necessary for the stated purpose and legal obligations.
+              Remove the service account's permission on the Google resource to revoke its access.
+              For user-authorized Google connections, revoke access at
+              {' '}<a href="https://myaccount.google.com/connections">Google Account connections</a>.
+              Request access to or deletion of previously retained data at
+              {' '}<a href="mailto:support@kpdesk.ru">support@kpdesk.ru</a>.</p>
+          </div>
+          <p>Применяются <a href="https://developers.google.com/terms">Условия использования Google API</a>,
             {' '}<a href="https://developers.google.com/google-ads/api/docs/api-policy/terms">условия Google Ads API</a>
             {' '}и <a href="https://policies.google.com/privacy">Политика конфиденциальности Google</a>.
-            При изменении состава разрешений или назначения интеграции политика и необходимые
-            разрешения должны быть обновлены до начала новой обработки.</p>
+            При изменении разрешений или целей политика обновляется до начала новой обработки.</p>
         </section>
 
         <section aria-labelledby="privacy-security">
           <h2 id="privacy-security">7. Хранение и защита данных</h2>
-          <p>Данные хранятся в течение срока, необходимого для заявленной цели, работы учётной записи,
-            исполнения обязательств и соблюдения закона. Данные каталога и версий КП могут сохраняться
-            для последующей работы пользователя и сохранения истории. Технические журналы и резервные
-            копии подлежат отдельному ограничению срока хранения. Точные сроки для каждой категории
-            зависят от подтверждённой конфигурации и обязательных требований закона; фиксированные
-            сроки, не подтверждённые инфраструктурой, настоящей редакцией не заявляются.</p>
+          <p>Данные учётной записи, каталога, заявок и коммерческих предложений сохраняются для работы
+            пользователя и истории КП до удаления учётной записи или обоснованного запроса на удаление
+            по адресу <a href="mailto:support@kpdesk.ru">support@kpdesk.ru</a>, если закон не требует дальнейшего хранения.
+            Технические журналы используются для диагностики и безопасности, резервные копии — для восстановления.
+            Данные в журналах и резервных копиях удаляются при их очистке или замене; запрос на удаление
+            распространяется и на ранее сохранённые данные с учётом обязательных требований закона.</p>
           <p>Серверный контур предусматривает разграничение доступа по организациям и проверку полномочий.
-            Для реализованного механизма Google Sheets/Drive используется серверная авторизация
-            с краткоживущим токеном, ключ не передаётся браузеру. Для будущей интеграции Google Ads
-            обязательны отдельное защищённое хранение учётных данных, минимизация данных и доступ
-            только уполномоченного оператора. Исследовательские данные хранятся отдельно от клиентских КП
-            в пределах необходимой цели и допустимых условий Google.</p>
+            Серверные модули Google Sheets/Drive используют краткоживущий токен; ключ не передаётся браузеру.
+            При получении доступа к Google Ads API учётные данные должны храниться отдельно и защищённо,
+            а исследовательские данные — отдельно от клиентских КП.</p>
         </section>
 
         <section aria-labelledby="privacy-rights">

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, screen, waitFor } from '@testing-library/react';
+import { fireEvent, screen } from '@testing-library/react';
 import { enhancePublicHome } from './public-lite';
 
 afterEach(() => {
@@ -8,8 +8,8 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-function fixture() {
-  document.body.innerHTML = `<div id="root" data-ssr-route="/">
+function fixture(path = '/') {
+  document.body.innerHTML = `<div id="root" data-ssr-route="${path}">
     <header class="public-header">
       <a class="public-logo" href="/"><img src="/assets/logo.avif" alt="KPDesk"/></a>
       <div class="public-header-actions"><a href="/auth/login">Войти</a></div>
@@ -24,23 +24,11 @@ function fixture() {
 }
 
 describe('prerendered homepage progressive enhancement', () => {
-  it('shows the workspace link on both desktop and mobile for a live session', async () => {
-    const request = vi.spyOn(globalThis, 'fetch').mockResolvedValue({ status: 200 } as Response);
-    fixture();
-    await waitFor(() => {
-      expect(document.querySelector('.public-header-actions a')).toHaveAttribute('href', '/app');
-      expect(document.querySelector('.public-header-actions a')).toHaveTextContent('Личный кабинет');
-      expect(document.querySelector('.mobile-drawer-links a[href="/app"]')).toHaveTextContent('Личный кабинет');
-    });
-    expect(request).toHaveBeenCalledWith('/api/session/me', expect.objectContaining({
-      method: 'GET', cache: 'no-store', credentials: 'same-origin',
-    }));
-  });
-
-  it('preserves anonymous navigation on expired sessions and network failures', async () => {
+  it.each(['/', '/privacy', '/terms'])('never probes auth on %s and keeps login as a link', async path => {
     const request = vi.spyOn(globalThis, 'fetch').mockResolvedValue({ status: 401 } as Response);
-    fixture();
-    await waitFor(() => expect(request).toHaveBeenCalledOnce());
+    fixture(path);
+    await Promise.resolve();
+    expect(request).not.toHaveBeenCalled();
     expect(document.querySelector('.public-header-actions a')).toHaveAttribute('href', '/auth/login');
     expect(document.querySelector('.mobile-drawer-links a[href="/auth/login"]')).toHaveTextContent('Войти');
   });

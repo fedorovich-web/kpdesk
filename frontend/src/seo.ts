@@ -3,7 +3,7 @@ import { launchPlans, rubles } from './content/pricing';
 export const publicSeo = {
   title: 'Генератор коммерческих предложений с ИИ — KPDesk',
   description: 'Создавайте коммерческие предложения из заявок клиентов и своего прайса. Подберите товары, проверьте сумму и текст ИИ, скачайте PDF с логотипом.',
-  headingLines: ['Создавайте', 'коммерческие', 'предложения с ИИ'],
+  headingLines: ['KPDesk —', 'коммерческие', 'предложения с ИИ'],
   lead: 'Вставьте заявку клиента и загрузите прайс. KPDesk предложит товары и рассчитает сумму после вашего выбора. ИИ подготовит текст. Проверьте предложение и скачайте PDF с реквизитами и логотипом.',
 } as const;
 
@@ -77,7 +77,7 @@ export function applyDocumentSeo(route: SeoRoute, title?: string): void {
     : { title: (title ?? 'Кабинет') + ' — KPDesk', description: 'Рабочий кабинет KPDesk.' };
   document.title = values.title;
   description.content = values.description;
-  robots.content = (route === 'privacy' || route === 'terms') ? 'noindex,follow' : isPublic ? 'index,follow' : 'noindex,nofollow';
+  robots.content = isPublic ? 'index,follow' : 'noindex,nofollow';
   if (ogTitle) ogTitle.content = values.title;
   if (ogDescription) ogDescription.content = values.description;
   if (twitterTitle) twitterTitle.content = values.title;

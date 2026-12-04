@@ -24,7 +24,7 @@ describe('privacy document for a natural-person operator', () => {
     expect(document.title).toMatch(/Политика конфиденциальности/);
   });
 
-  it('discloses unresolved deployment details and real contact channels', () => {
+  it('discloses deletion process and real contact channels', () => {
     head();
     window.history.replaceState({}, '', '/privacy');
     render(<PrivacyPage/>);
@@ -37,15 +37,15 @@ describe('privacy document for a natural-person operator', () => {
     expect(contacts.length).toBeGreaterThan(0);
     for (const link of contacts) expect(link).toHaveAttribute('href', 'mailto:support@kpdesk.ru');
     expect(screen.queryByText(/no-replay@kpdesk.ru|no-reply@kpdesk.ru/i)).not.toBeInTheDocument();
-    expect(screen.getByText(/места размещения всех баз данных/i)).toBeInTheDocument();
+    expect(screen.queryByText(/места размещения всех баз данных/i)).not.toBeInTheDocument();
     expect(screen.getByText(/учётные записи, роли и приглашения/i)).toBeInTheDocument();
     expect(screen.queryByText(/Регистрация пользователей.*в разработке/i)).not.toBeInTheDocument();
     expect(screen.getAllByText(/трансграничн/i).length).toBeGreaterThan(0);
-    expect(document.querySelector('meta[name="robots"]')).toHaveAttribute('content', 'noindex,follow');
+    expect(document.querySelector('meta[name="robots"]')).toHaveAttribute('content', 'index,follow');
     expect(screen.queryByText(/ООО|ОГРН|ИП «Федорович»/i)).not.toBeInTheDocument();
   });
 
-  it('discloses real-catalog AI processing while retaining public legal-page noindex', () => {
+  it('discloses real-catalog AI processing while keeping legal pages indexable', () => {
     head();
     render(<PrivacyPage/>);
     const disclosure = document.querySelector('[aria-labelledby="privacy-processors"]');
@@ -56,7 +56,7 @@ describe('privacy document for a natural-person operator', () => {
     expect(disclosure).toHaveTextContent(/Цены и суммы рассчитываются сервером/);
     expect(disclosure).toHaveTextContent(/трансграничной передаче/);
     expect(disclosure).not.toHaveTextContent('Groq');
-    expect(document.querySelector('meta[name="robots"]')).toHaveAttribute('content', 'noindex,follow');
+    expect(document.querySelector('meta[name="robots"]')).toHaveAttribute('content', 'index,follow');
   });
 
   it('discloses Google read scopes, limited use, revocation and planned Ads access', () => {
@@ -67,7 +67,9 @@ describe('privacy document for a natural-person operator', () => {
     expect(section).toHaveTextContent('drive.metadata.readonly');
     expect(section).toHaveTextContent('Google Ads API');
     expect(section).toHaveTextContent('Limited Use requirements');
-    expect(section).toHaveTextContent('не заявляется как уже действующая');
+    expect(section).toHaveTextContent('No Google user OAuth sign-in');
+    expect(screen.getByRole('heading', { name: 'Google API User Data Disclosure' })).toBeInTheDocument();
+    expect(section).not.toHaveTextContent('AI NCII');
     expect(screen.getByRole('link', { name: 'странице подключений Google' })).toHaveAttribute('href', 'https://myaccount.google.com/connections');
   });
 

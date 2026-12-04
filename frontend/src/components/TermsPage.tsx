@@ -10,7 +10,7 @@ export function TermsPage() {
         <p className="privacy-eyebrow">Документы KPDesk</p>
         <h1 id="terms-title">Условия использования</h1>
         <p>Правила доступа к онлайн-сервису KPDesk и использования его функций.</p>
-        <p className="privacy-updated">Редакция от 3 декабря 2026 года</p>
+        <p className="privacy-updated">Редакция от 4 декабря 2026 года</p>
       </header>
       <div className="privacy-sections">
         <section aria-labelledby="terms-provider">
@@ -39,8 +39,8 @@ export function TermsPage() {
             Запрещается нарушать закон или права третьих лиц, загружать данные без необходимых прав,
             распространять вредоносный код, вмешиваться в работу сервиса, получать доступ к чужим данным
             и обходить установленные ограничения. Запрещено использовать сервис и интеграции Google
-            для создания или распространения интимных изображений без согласия изображённого лица,
-            включая AI-generated non-consensual intimate imagery (AI NCII).</p>
+            с нарушением применимого законодательства, прав третьих лиц и
+            {' '}<a href="https://developers.google.com/terms">Google APIs Terms of Service</a>.</p>
         </section>
         <section aria-labelledby="terms-content">
           <h2 id="terms-content">4. Данные пользователя и результаты</h2>
@@ -54,12 +54,12 @@ export function TermsPage() {
         </section>
         <section aria-labelledby="terms-google">
           <h2 id="terms-google">5. Интеграции Google и внешние поставщики</h2>
-          <p>При включении интеграции Google Sheets/Drive чтение ограничивается предоставленными
-            разрешениями и используется для проверки импорта прайса. Отдельно оператор оформляет
-            доступ к Google Ads API для внутреннего исследования ключевых слов собственных проектов.
-            Эта интеграция не предоставляется клиентам как функция управления рекламой
-            и будет использоваться только после получения необходимого доступа и проверки
-            допустимости заявленного сценария.</p>
+          <p>Серверные модули Google Sheets и Google Drive используют сервисный аккаунт с разрешениями
+            только на чтение для проверки структуры предоставленного прайса и метаданных папки.
+            Оператор оформляет доступ к Google Ads API для внутреннего исследования ключевых слов
+            собственных проектов, без управления рекламными кампаниями клиентов.
+            Данные, полученные через Google API, не направляются внешним поставщикам ИИ и не используются
+            для разработки, улучшения или обучения обобщённых AI/ML-моделей.</p>
           <p>На использование Google API распространяются <a href="https://developers.google.com/terms">Google APIs Terms of Service</a>,
             {' '}<a href="https://developers.google.com/google-ads/api/docs/api-policy/terms">Google Ads API Terms</a>
             {' '}и <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>.

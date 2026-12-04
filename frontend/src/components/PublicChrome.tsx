@@ -7,6 +7,8 @@ import { hasActivePublicSession } from '../public-session';
 export function PublicHeader() {
   const [authenticated, setAuthenticated] = useState(false);
   useEffect(() => {
+    const path = window.location.pathname.replace(/\/+$/, '') || '/';
+    if (['/', '/index.html', '/privacy', '/terms'].includes(path)) return;
     let active = true;
     void hasActivePublicSession().then(value => { if (active) setAuthenticated(value); });
     return () => { active = false; };

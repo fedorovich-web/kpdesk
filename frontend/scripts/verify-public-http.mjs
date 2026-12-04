@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 
 const origin = process.env.KPDESK_SMOKE_ORIGIN ?? 'http://127.0.0.1:4179';
 const pageCases = [
-  ['/', 'Создавайте коммерческие предложения с ИИ', true],
+  ['/', 'KPDesk — коммерческие предложения с ИИ', true],
   ['/features', 'ИИ для разбора заявок и подготовки КП', true],
   ['/features/', 'ИИ для разбора заявок и подготовки КП', true],
   ['/how-it-works', 'Как собрать КП из заявки и прайса', true],
@@ -11,14 +11,14 @@ const pageCases = [
   ['/demo', 'Демо KPDesk — от заявки до КП', true],
   ['/faq', 'Справка KPDesk по подготовке КП', true],
   ['/faq/', 'Справка KPDesk по подготовке КП', true],
-  ['/privacy', 'Политика конфиденциальности', false],
-  ['/terms', 'Условия использования', false],
-  ['/terms/', 'Условия использования', false],
+  ['/privacy', 'Политика конфиденциальности', true],
+  ['/terms', 'Условия использования', true],
+  ['/terms/', 'Условия использования', true],
 ];
 const titleOf = html => /<title>([^<]+)<\/title>/.exec(html)?.[1];
 for (const [path, heading, indexable] of pageCases) {
   const response = await fetch(new URL(path, origin), {
-    signal: AbortSignal.timeout(5000), redirect: 'follow',
+    signal: AbortSignal.timeout(5000), redirect: 'manual',
   });
   assert.equal(response.status, 200, path + ': status');
   const html = await response.text();

@@ -67,7 +67,7 @@ describe('privacy document for a natural-person operator', () => {
     expect(section).toHaveTextContent('drive.metadata.readonly');
     expect(section).toHaveTextContent('Google Ads API');
     expect(section).toHaveTextContent('Limited Use requirements');
-    expect(section).toHaveTextContent('No Google user OAuth sign-in');
+    expect(section).toHaveTextContent('Google service account');
     expect(screen.getByRole('heading', { name: 'Google API User Data Disclosure' })).toBeInTheDocument();
     expect(section).not.toHaveTextContent('AI NCII');
     expect(screen.getByRole('link', { name: 'странице подключений Google' })).toHaveAttribute('href', 'https://myaccount.google.com/connections');

@@ -107,8 +107,7 @@ export function PrivacyPage() {
             <p>The implemented server-side modules use a Google service account with
               <code> spreadsheets.readonly</code> and <code>drive.metadata.readonly</code> scopes.
               They read an authorized spreadsheet ID and price-list cell values, and folder ID, name,
-              MIME type, shared drive ID and canAddChildren capability. No Google user OAuth sign-in
-              or Google Ads API client is implemented in the KPDesk web application.</p>
+              MIME type, shared drive ID and canAddChildren capability.</p>
             <h4>Data Usage</h4>
             <p>The Sheets and Drive modules validate price-list structure and folder access without editing
               Google files or publishing the retrieved catalog to the database. The operator is applying for

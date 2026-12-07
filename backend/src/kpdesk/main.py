@@ -93,13 +93,28 @@ def create_app(
     async def response_privacy(request: Request, call_next: RequestResponseEndpoint) -> Response:
         response = await call_next(request)
         if tenant_sessions:
+            # Google Tag Manager is installed only on prerendered public marketing pages.
+            public_tag_page = (
+                request.url.path.rstrip('/') in {
+                    '', '/features', '/how-it-works', '/integrations',
+                    '/pricing', '/faq', '/privacy', '/terms',
+                }
+                and response.status_code == 200
+                and response.headers.get('content-type', '').startswith('text/html')
+            )
+            tag_script = (
+                " https://www.googletagmanager.com "
+                "'sha256-jYHg7tXSuuVUqjy+JeRT8vyG97+Spkw5IFHdQEBbmrw='"
+                if public_tag_page else ''
+            )
+            tag_origin = ' https://www.googletagmanager.com' if public_tag_page else ''
             response.headers.update({
                 'X-Content-Type-Options': 'nosniff',
                 'Referrer-Policy': 'no-referrer',
                 'X-Frame-Options': 'DENY',
                 'Content-Security-Policy': (
-                    "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
-                    "img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; "
+                    f"default-src 'self'; script-src 'self'{tag_script}; style-src 'self' 'unsafe-inline'; "
+                    f"img-src 'self' data: blob:{tag_origin}; font-src 'self'; connect-src 'self'{tag_origin}; "
                     # The document preview/public share render server PDF bytes via blob URLs.
                     "frame-src blob: 'self'; object-src blob:; "
                     "base-uri 'self'; form-action 'self'; frame-ancestors 'none'"

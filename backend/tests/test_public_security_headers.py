@@ -15,6 +15,8 @@ def test_public_https_responses_have_browser_security_policy(path: str, status: 
     assert response.headers.get('strict-transport-security') == 'max-age=31536000'
     policy = response.headers.get('content-security-policy', '')
     assert "script-src 'self'" in policy and "'unsafe-eval'" not in policy
+    assert 'googletagmanager.com' not in policy
+    assert "script-src 'self';" in policy
     assert "frame-ancestors 'none'" in policy
     assert "base-uri 'self'" in policy and "form-action 'self'" in policy
     # Both document preview and public PDF rendering use local blob resources.

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
 import { launchPlans, rubles } from '../src/content/pricing.ts';
@@ -13,6 +14,15 @@ for (const route of publicRoutes) {
   const file = route === '/' ? join(dist, 'index.html')
     : join(dist, route.slice(1), 'index.html');
   const html = await readFile(file, 'utf8');
+  const tagUrl = 'https://www.googletagmanager.com/gtm.js?id=GTM-K5JBBLVJ';
+  assert.equal(html.split(tagUrl).length - 1, route === '/demo' ? 0 : 1, route + ' GTM scope');
+  if (route !== '/demo') {
+    const inline = /<script>([\s\S]*?window\.dataLayer[\s\S]*?)<\/script>/.exec(html)?.[1];
+    assert.ok(inline, route + ' GTM initialization');
+    assert.equal(createHash('sha256').update(inline).digest('base64'),
+      'jYHg7tXSuuVUqjy+JeRT8vyG97+Spkw5IFHdQEBbmrw=', route + ' CSP hash');
+    assert.ok(html.indexOf(tagUrl) < html.indexOf('</head>'), route + ' GTM head placement');
+  }
   assert.match(html, /<html lang="ru">/);
   assert.match(html, /<main[ >]/);
   assert.equal((html.match(/<h1[ >]/g) ?? []).length, 1, route + ' must contain a single H1');
@@ -76,13 +86,16 @@ for (const route of ['/app', '/app/quotes/review', '/auth/login', '/auth/registe
   const html = await readFile(join(dist, route.slice(1), 'index.html'), 'utf8');
   assert.match(html, /<meta name="robots" content="noindex,nofollow"\/>/);
   assert.doesNotMatch(html, /data-ssr-route=/);
+  assert.doesNotMatch(html, /GTM-K5JBBLVJ|googletagmanager\.com/);
   assert.doesNotMatch(html, /<h1[ >]/);
   assert.doesNotMatch(html, /<link\s+rel="canonical"/);
 }
 const proposal = await readFile(join(dist, 'proposal/index.html'), 'utf8');
 assert.doesNotMatch(proposal, /<link\s+rel="canonical"/);
+assert.doesNotMatch(proposal, /GTM-K5JBBLVJ|googletagmanager\.com/);
 const errorPage = await readFile(join(dist, '404.html'), 'utf8');
 assert.ok(errorPage.includes('Страница не найдена'));
+assert.doesNotMatch(errorPage, /GTM-K5JBBLVJ|googletagmanager\.com/);
 assert.match(errorPage, /<meta name="robots" content="noindex,nofollow"\/>/);
 assert.ok(!errorPage.includes('rel="canonical"'));
 const privacy = await readFile(join(dist, 'privacy', 'index.html'), 'utf8');

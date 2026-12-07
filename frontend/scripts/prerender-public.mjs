@@ -106,6 +106,10 @@ try {
     if (!html.includes(item.description) || !html.includes('data-ssr-route="' + route.path + '"')) {
       throw new Error('Missing generated SEO markup for ' + route.path);
     }
+    // Keep third-party tags out of the demo, authenticated shells and shared proposals.
+    if (route.path !== '/demo') {
+      html = html.replace('<head>', '<head>\n' + "<!-- Google Tag Manager -->\n<script>\n  window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag('js', new Date());\n</script>\n<script async src=\"https://www.googletagmanager.com/gtm.js?id=GTM-K5JBBLVJ\"></script>\n<!-- End Google Tag Manager -->\n");
+    }
     const output = route.path === '/' ? join(dist, 'index.html')
       : join(dist, route.path.slice(1), 'index.html');
     await mkdir(resolve(output, '..'), { recursive: true });
